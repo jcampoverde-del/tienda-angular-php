@@ -42,3 +42,11 @@ __screenshots__/
 # System files
 .DS_Store
 Thumbs.db
+
+# Credenciales de la base de datos (no subir al repositorio)
+/server/conexion/conexion.php
+/server/conexion/conexion_hosting.php
+
+# Imagenes subidas desde el panel de administracion (datos, no codigo)
+/server/imagenes/*
+!/server/imagenes/.gitkeep
