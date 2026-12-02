@@ -1,5 +1,5 @@
 import { HttpClient } from '@angular/common/http';
-import { inject, Injectable } from '@angular/core';
+import { inject, Injectable, isDevMode } from '@angular/core';
 import { Observable } from 'rxjs';
 import { Producto } from './model/producto';
 
@@ -10,7 +10,9 @@ export class ServicioTienda {
     ruta_server_hosting = "tienda-angular-php/server/"
 
 
-    ruta_server = this.ruta_server_hosting
+    // Con "ng serve" (desarrollo) se usa la ruta local que redirige el proxy;
+    // con "ng build" (produccion, lo que se sube al hosting) la del hosting
+    ruta_server = isDevMode() ? this.ruta_server_local : this.ruta_server_hosting
     private http = inject(HttpClient);
 
     obtenerProducto():Observable<Producto[]>{

@@ -214,6 +214,33 @@ a {
   color: #64748b;
 }
 
+/* ---------- Tablas (pedidos) ---------- */
+.tabla-contenedor {
+  overflow-x: auto;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+}
+.tabla {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+.tabla th,
+.tabla td {
+  padding: 0.6rem 0.8rem;
+  text-align: left;
+  border-bottom: 1px solid #e2e8f0;
+}
+.tabla th {
+  background: #f8fafc;
+  text-transform: capitalize;
+  color: #475569;
+}
+.tabla tr:last-child td {
+  border-bottom: none;
+}
+
 /* ---------- Formulario de producto ---------- */
 .form-producto {
   background: #ffffff;

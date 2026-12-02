@@ -13,7 +13,14 @@ function activo(string $pagina, array $tambien = []): string {
         <a href="nuevo_producto.php"<?= activo("nuevo_producto.php", ["guardar_producto.php"]) ?>>Nuevo producto</a>
         <a href="gestionar_productos.php"<?= activo("gestionar_productos.php", ["editar_producto.php", "actualizar_producto.php"]) ?>>Gestionar productos</a>
         <a href="gestionar_pedidos.php"<?= activo("gestionar_pedidos.php") ?>>Gestionar pedidos</a>
-        <!-- <a href="http://localhost:4200">volver a la parte publica</a> -->
-        <a class="publica" href="../../index.html">Volver a la tienda</a>
+        <a class="publica" id="enlace-tienda" href="../../index.html">Volver a la tienda</a>
     </nav>
 </header>
+<script>
+    // Si el panel se abre directamente desde Apache (localhost/tienda-angular-php/...)
+    // la tienda Angular no esta ahi, sino en el servidor de desarrollo (ng serve).
+    // Desde ng serve (puerto 4200) o en el hosting vale el enlace relativo.
+    if (location.pathname.startsWith("/tienda-angular-php/")) {
+        document.getElementById("enlace-tienda").href = "http://localhost:4200/";
+    }
+</script>
