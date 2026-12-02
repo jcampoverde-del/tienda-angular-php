@@ -1,0 +1,233 @@
+h2 {
+  margin: 0 0 1rem;
+  font-size: 1.4rem;
+}
+.estado {
+  color: #64748b;
+}
+
+/* ---------- Cesta vacia ---------- */
+.vacia {
+  background: #fff;
+  border: 1px dashed #cbd5e1;
+  border-radius: 10px;
+  padding: 3rem 1rem;
+  text-align: center;
+  color: #64748b;
+}
+.vacia .icono {
+  font-size: 2.5rem;
+}
+
+/* ---------- Distribucion: lista + resumen ---------- */
+.carrito {
+  display: grid;
+  grid-template-columns: 1fr 280px;
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.linea {
+  display: grid;
+  grid-template-columns: 90px 1fr auto auto auto;
+  align-items: center;
+  gap: 1rem;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 0.75rem;
+}
+
+.foto {
+  width: 90px;
+  height: 90px;
+  border-radius: 8px;
+  background: #f1f5f9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  color: #94a3b8;
+  font-size: 0.75rem;
+}
+.foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.info h3 {
+  margin: 2px 0;
+  font-size: 1rem;
+}
+.categoria {
+  font-size: 0.72em;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #2563eb;
+  font-weight: 600;
+}
+.dato {
+  font-size: 0.85em;
+  color: #475569;
+}
+
+/* ---------- Selector de cantidad ---------- */
+.cantidad {
+  display: grid;
+  grid-template-columns: 32px 52px 32px;
+  align-items: center;
+  text-align: center;
+}
+.cantidad button {
+  height: 32px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  font-size: 1.1rem;
+  cursor: pointer;
+  color: #334155;
+}
+.cantidad button:first-child {
+  border-radius: 6px 0 0 6px;
+}
+.cantidad button:nth-of-type(2) {
+  border-radius: 0 6px 6px 0;
+}
+.cantidad button:hover:not(:disabled) {
+  background: #e2e8f0;
+}
+.cantidad button:disabled {
+  color: #cbd5e1;
+  cursor: not-allowed;
+}
+.cantidad input {
+  height: 32px;
+  width: 100%;
+  border: 1px solid #cbd5e1;
+  border-left: none;
+  border-right: none;
+  text-align: center;
+  font-size: 0.95rem;
+  -moz-appearance: textfield;
+}
+.cantidad input::-webkit-outer-spin-button,
+.cantidad input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.cantidad .max {
+  grid-column: 1 / -1;
+  font-size: 0.72rem;
+  color: #94a3b8;
+  margin-top: 3px;
+}
+
+.subtotal {
+  font-weight: 700;
+  min-width: 80px;
+  text-align: right;
+}
+
+.eliminar {
+  border: 1px solid #fecaca;
+  background: #fff;
+  color: #dc2626;
+  border-radius: 6px;
+  padding: 0.4rem 0.7rem;
+  cursor: pointer;
+  font-family: inherit;
+}
+.eliminar:hover {
+  background: #fef2f2;
+}
+
+/* ---------- Resumen ---------- */
+.resumen {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 1rem;
+  position: sticky;
+  top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.resumen h3 {
+  margin: 0 0 0.25rem;
+  font-size: 1.05rem;
+}
+.fila {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.92rem;
+  color: #475569;
+}
+.fila.total {
+  border-top: 1px solid #e2e8f0;
+  padding-top: 0.6rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.boton {
+  display: inline-block;
+  text-align: center;
+  padding: 0.6rem 1rem;
+  border-radius: 6px;
+  background: #2563eb;
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+.boton:hover {
+  background: #1d4ed8;
+}
+.boton.secundario {
+  background: #fff;
+  color: #334155;
+  border: 1px solid #cbd5e1;
+}
+.boton.secundario:hover {
+  background: #f8fafc;
+}
+.vaciar {
+  border: none;
+  background: none;
+  color: #dc2626;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-family: inherit;
+}
+.vaciar:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Movil ---------- */
+@media (max-width: 760px) {
+  .carrito {
+    grid-template-columns: 1fr;
+  }
+  .linea {
+    grid-template-columns: 70px 1fr;
+  }
+  .foto {
+    width: 70px;
+    height: 70px;
+  }
+  .cantidad,
+  .subtotal,
+  .eliminar {
+    grid-column: 2;
+    justify-self: start;
+  }
+}

@@ -2,6 +2,7 @@ import { Component, computed, signal } from '@angular/core';
 import { ServicioTienda } from '../servicio-tienda';
 import { Producto } from '../model/producto';
 import { Carrusel } from '../carrusel/carrusel';
+import { RespuestaCarrito } from '../model/carrito';
 
 @Component({
   imports: [Carrusel],
@@ -48,17 +49,26 @@ export class Productos {
     return texto.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').trim()
   }
 
-  agregarAlCarrito(id: number | undefined) {
+  agregarAlCarrito(id: number | undefined, inputCantidad: HTMLInputElement) {
     if (id === undefined) return
-    this.servicioTienda.agregarProductoCarrito(id).subscribe(res => this.respuestaCarrito(res))
+    const cantidad = Math.floor(inputCantidad.valueAsNumber)
+    if (!(cantidad >= 1)) {
+      this.servicioTienda.mostrarAviso("Indica una cantidad de 1 o más.", false)
+      return
+    }
+    this.servicioTienda.agregarProductoCarrito(id, cantidad).subscribe({
+      next: res => this.respuestaCarrito(res, inputCantidad),
+      error: () => this.servicioTienda.mostrarAviso("No se pudo conectar con el servidor.", false)
+    })
   }
 
-  respuestaCarrito(res: string) {
-    alert(res)
+  respuestaCarrito(res: RespuestaCarrito, inputCantidad: HTMLInputElement) {
+    this.servicioTienda.mostrarAviso(res.mensaje, res.ok)
+    if (res.ok) inputCantidad.value = "1"
   }
 
   // Rutas de las imagenes del producto para el carrusel
   rutasImagenes(p: Producto): string[] {
-    return (p.imagenes ?? []).map(img => this.servicioTienda.ruta_server + "imagenes/" + img)
+    return (p.imagenes ?? []).map(img => this.servicioTienda.rutaImagen(img))
   }
 }

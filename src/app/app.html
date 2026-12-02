@@ -3,12 +3,21 @@
 
   <nav>
     <a routerLink="productos" routerLinkActive="activo">Ver productos</a>
-    <a routerLink="carrito" routerLinkActive="activo">Ver carrito</a>
+    <a routerLink="carrito" routerLinkActive="activo">
+      Ver carrito
+      @if (servicioTienda.unidadesCarrito() > 0) {
+        <span class="contador">{{ servicioTienda.unidadesCarrito() }}</span>
+      }
+    </a>
     <!-- <a href="http://localhost/tienda-angular-php/server/admin/index.php ">Administracion</a> -->
-    <a class="admin" href="/server/admin/">Administración</a>
+    <a class="admin" href="server/admin/">Administración</a>
   </nav>
 </header>
 
 <main class="contenido">
   <router-outlet></router-outlet>
 </main>
+
+@if (servicioTienda.aviso(); as aviso) {
+  <div class="aviso" [class.error]="!aviso.ok" role="status">{{ aviso.texto }}</div>
+}

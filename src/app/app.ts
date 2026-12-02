@@ -1,5 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet, RouterLinkWithHref, RouterLinkActive, Router } from '@angular/router';
+import { ServicioTienda } from './servicio-tienda';
 
 @Component({
   imports: [RouterOutlet, RouterLinkWithHref, RouterLinkActive],
@@ -9,9 +10,11 @@ import { RouterOutlet, RouterLinkWithHref, RouterLinkActive, Router } from '@ang
 })
 export class App {
   
-  constructor(private router:Router){}
+  constructor(private router:Router, public servicioTienda: ServicioTienda){}
   ngOnInit(){
     this.router.navigate(['/productos']);
+    // Cargar el carrito al entrar para que el contador de la cabecera salga bien
+    this.servicioTienda.obtenerProductosCarrito().subscribe()
   }
 
 }

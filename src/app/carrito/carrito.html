@@ -1,1 +1,67 @@
-<p>carrito works!</p>
+<h2>Tu cesta</h2>
+
+@if (cargando()) {
+  <p class="estado">Cargando la cesta...</p>
+} @else if (elementos().length === 0) {
+  <div class="vacia">
+    <div class="icono">🛒</div>
+    <p>Tu cesta está vacía.</p>
+    <a class="boton" routerLink="/productos">Ver productos</a>
+  </div>
+} @else {
+  <div class="carrito">
+    <ul class="lista">
+      @for (e of elementos(); track e.producto.id) {
+        <li class="linea">
+          <div class="foto">
+            @if (imagen(e); as src) {
+              <img [src]="src" [alt]="e.producto.nombre">
+            } @else {
+              <span>Sin imagen</span>
+            }
+          </div>
+
+          <div class="info">
+            <span class="categoria">{{ e.producto.categoria }}</span>
+            <h3>{{ e.producto.nombre }}</h3>
+            <div class="dato">{{ e.producto.marca }}</div>
+            <div class="dato">{{ e.producto.precio }} € / unidad</div>
+          </div>
+
+          <div class="cantidad">
+            <button type="button" (click)="sumar(e, -1)" [disabled]="e.cantidad <= 1"
+                    aria-label="Quitar una unidad">−</button>
+            <input #inputCantidad type="number" min="1" [max]="stock(e)" [value]="e.cantidad"
+                   (change)="cantidadEscrita(e, inputCantidad)" aria-label="Cantidad">
+            <button type="button" (click)="sumar(e, 1)" [disabled]="e.cantidad >= stock(e)"
+                    aria-label="Añadir una unidad">+</button>
+            <div class="max">Máx. {{ stock(e) }}</div>
+          </div>
+
+          <div class="subtotal">{{ subtotal(e).toFixed(2) }} €</div>
+
+          <button type="button" class="eliminar" (click)="borrar(e)"
+                  [attr.aria-label]="'Eliminar ' + e.producto.nombre">Eliminar</button>
+        </li>
+      }
+    </ul>
+
+    <aside class="resumen">
+      <h3>Resumen</h3>
+      <div class="fila">
+        <span>Productos</span>
+        <span>{{ elementos().length }}</span>
+      </div>
+      <div class="fila">
+        <span>Unidades</span>
+        <span>{{ unidades() }}</span>
+      </div>
+      <div class="fila total">
+        <span>Total</span>
+        <span>{{ total().toFixed(2) }} €</span>
+      </div>
+      <a class="boton secundario" routerLink="/productos">Seguir comprando</a>
+      <button type="button" class="vaciar" (click)="vaciar()">Vaciar cesta</button>
+    </aside>
+  </div>
+}

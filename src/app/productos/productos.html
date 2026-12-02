@@ -30,8 +30,9 @@
           {{ hayStock(p) ? 'Stock: ' + p.stock : 'Agotado' }}
         </div>
         <div class="comprar">
-          <input type="number" value="1" min="1" aria-label="Cantidad">
-          <button class="boton" (click)="agregarAlCarrito(p.id)" [disabled]="!hayStock(p)">Añadir a la cesta</button>
+          <input #cantidad type="number" value="1" min="1" [max]="p.stock" aria-label="Cantidad"
+                 [disabled]="!hayStock(p)">
+          <button class="boton" (click)="agregarAlCarrito(p.id, cantidad)" [disabled]="!hayStock(p)">Añadir a la cesta</button>
         </div>
         <a class="detalles" href="#">Ver detalles</a>
       </div>
