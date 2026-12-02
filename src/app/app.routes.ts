@@ -1,3 +1,13 @@
 import { Routes } from '@angular/router';
+import { Productos } from './productos/productos';
+import { ProductoDetalles } from './producto-detalles/producto-detalles';
+import { Carrito } from './carrito/carrito';
+import { Pedido } from './pedido/pedido';
 
-export const routes: Routes = [];
+export const routes: Routes = [
+    {path : "productos", component: Productos},
+    {path : "productos-detalles", component: ProductoDetalles},
+    {path : "carrito", component: Carrito},
+    {path : "pedidios", component: Pedido}
+
+];

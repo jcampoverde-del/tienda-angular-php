@@ -1,0 +1,134 @@
+.cabecera-listado {
+  margin-bottom: 1rem;
+}
+.cabecera-listado h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.4rem;
+}
+
+.buscador {
+  display: flex;
+  gap: 0.5rem;
+  max-width: 560px;
+}
+.buscador input {
+  flex: 1;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-family: inherit;
+}
+.buscador input:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+.limpiar {
+  padding: 0 0.9rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #fff;
+  cursor: pointer;
+  font-family: inherit;
+}
+.resultado {
+  font-size: 0.85rem;
+  color: #64748b;
+  margin: 0.5rem 0 0;
+}
+
+.listado {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+  padding-bottom: 20px;
+}
+.tarjeta {
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 10px;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  transition: box-shadow 0.15s, transform 0.15s;
+}
+.tarjeta:hover {
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+  transform: translateY(-2px);
+}
+.cuerpo {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 2px;
+}
+.categoria {
+  margin-top: 8px;
+  font-size: 0.72em;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #2563eb;
+  font-weight: 600;
+}
+.tarjeta h3 {
+  font-size: 1em;
+  margin: 2px 0;
+}
+.dato {
+  font-size: 0.85em;
+  color: #475569;
+}
+.agotado {
+  color: #dc2626;
+  font-weight: 600;
+}
+.precio {
+  font-weight: 700;
+  font-size: 1.15em;
+  margin: 4px 0;
+}
+.comprar {
+  display: flex;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 8px;
+}
+.comprar input {
+  width: 56px;
+  padding: 0.4rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+}
+.boton {
+  flex: 1;
+  padding: 0.45rem 0.6rem;
+  border: none;
+  border-radius: 6px;
+  background: #2563eb;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+}
+.boton:hover {
+  background: #1d4ed8;
+}
+.boton:disabled {
+  background: #94a3b8;
+  cursor: not-allowed;
+}
+.detalles {
+  font-size: 0.85em;
+  margin-top: 6px;
+  color: #2563eb;
+}
+.vacio {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: #64748b;
+  padding: 2rem;
+  background: #fff;
+  border: 1px dashed #cbd5e1;
+  border-radius: 10px;
+}

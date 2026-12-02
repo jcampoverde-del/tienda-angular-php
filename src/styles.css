@@ -1,1 +1,11 @@
-/* You can add global styles to this file, and also import other style files */
+/* Estilos globales de la tienda */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: #f1f5f9;
+  color: #1e293b;
+}

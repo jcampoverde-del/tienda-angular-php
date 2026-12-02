@@ -1,0 +1,10 @@
+{
+    "/server/":{
+        "target":"http://localhost/tienda-angular-php/server/",
+        "secure": false, 
+        "logLevel": "debug",
+        "changeOrigin": true,
+        "pathRewrite": {"^/server":""}
+    }
+
+}
