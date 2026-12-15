@@ -1,5 +1,5 @@
 import { Component, computed, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { ServicioTienda } from '../servicio-tienda';
 import { ElementoCarrito, RespuestaCarrito } from '../model/carrito';
 
@@ -11,35 +11,21 @@ import { ElementoCarrito, RespuestaCarrito } from '../model/carrito';
 })
 export class Carrito {
 
-  elementos = signal<ElementoCarrito[]>([]);
-  cargando = signal(true);
+  productosCarrito = signal<ElementoCarrito[]>([]);
 
   // Total a pagar: suma de precio x cantidad de cada producto
   total = computed(() =>
-    this.elementos().reduce((suma, e) => suma + this.subtotal(e), 0)
+    this.productosCarrito().reduce((suma, e) => suma + this.subtotal(e), 0)
   );
 
-  unidades = computed(() =>
-    this.elementos().reduce((suma, e) => suma + Number(e.cantidad), 0)
-  );
-
-  constructor(private servicioTienda: ServicioTienda) { }
+  constructor(private servicioTienda: ServicioTienda, private router: Router) { }
 
   ngOnInit() {
     this.cargarCarrito()
   }
 
   cargarCarrito() {
-    this.servicioTienda.obtenerProductosCarrito().subscribe({
-      next: res => {
-        this.elementos.set(res)
-        this.cargando.set(false)
-      },
-      error: () => {
-        this.cargando.set(false)
-        this.servicioTienda.mostrarAviso("No se pudo cargar la cesta.", false)
-      }
-    })
+    this.servicioTienda.obtenerProductosCarrito().subscribe(res => this.productosCarrito.set(res))
   }
 
   subtotal(e: ElementoCarrito): number {
@@ -54,12 +40,7 @@ export class Carrito {
     return e.producto.imagen ? this.servicioTienda.rutaImagen(e.producto.imagen) : null
   }
 
-  // Botones - y +
-  sumar(e: ElementoCarrito, cambio: number) {
-    this.cambiarCantidad(e, Number(e.cantidad) + cambio)
-  }
-
-  // Cuando se escribe la cantidad a mano en el input
+  // Cuando se cambia la cantidad en el input
   cantidadEscrita(e: ElementoCarrito, input: HTMLInputElement) {
     const cantidad = Math.floor(input.valueAsNumber)
     if (!(cantidad >= 1)) {
@@ -67,11 +48,6 @@ export class Carrito {
       this.servicioTienda.mostrarAviso("La cantidad mínima es 1. Para quitarlo usa el botón Eliminar.", false)
       return
     }
-    this.cambiarCantidad(e, cantidad)
-  }
-
-  cambiarCantidad(e: ElementoCarrito, cantidad: number) {
-    if (cantidad < 1 || cantidad === Number(e.cantidad)) return
     this.servicioTienda.cambiarCantidadCarrito(Number(e.producto.id), cantidad)
       .subscribe(res => this.respuesta(res))
   }
@@ -82,6 +58,10 @@ export class Carrito {
   }
 
   vaciar() {
+    if (this.productosCarrito().length === 0) {
+      this.servicioTienda.mostrarAviso("La cesta ya está vacía.", false)
+      return
+    }
     if (!confirm("¿Seguro que quieres vaciar la cesta?")) return
     this.servicioTienda.vaciarCarrito().subscribe(res => this.respuesta(res))
   }
@@ -90,5 +70,13 @@ export class Carrito {
   private respuesta(res: RespuestaCarrito) {
     this.servicioTienda.mostrarAviso(res.mensaje, res.ok)
     this.cargarCarrito()
+  }
+  realizarPedido(){
+    if (this.productosCarrito().length === 0){
+      alert("Agrega por lo menos un producto al carrito para realizar un pedido")
+      return
+    } 
+    this.router.navigate(["pedido"])
+    
   }
 }

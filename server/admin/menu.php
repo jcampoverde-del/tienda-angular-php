@@ -7,7 +7,7 @@ function activo(string $pagina, array $tambien = []): string {
 }
 ?>
 <header class="cabecera">
-    <div class="marca">Panel de control · Tienda de gimnasio</div>
+    <div class="marca"><img class="logo-img" src="logo.svg" alt=""> Jota <b>Train</b> <small>Panel</small></div>
     <nav>
         <a href="index.php"<?= activo("index.php") ?>>Inicio</a>
         <a href="nuevo_producto.php"<?= activo("nuevo_producto.php", ["guardar_producto.php"]) ?>>Nuevo producto</a>
@@ -20,7 +20,7 @@ function activo(string $pagina, array $tambien = []): string {
     // Si el panel se abre directamente desde Apache (localhost/tienda-angular-php/...)
     // la tienda Angular no esta ahi, sino en el servidor de desarrollo (ng serve).
     // Desde ng serve (puerto 4200) o en el hosting vale el enlace relativo.
-    if (location.pathname.startsWith("/tienda-angular-php/")) {
+    if (location.hostname === "localhost" && location.pathname.startsWith("/tienda-angular-php/")) {
         document.getElementById("enlace-tienda").href = "http://localhost:4200/";
     }
 </script>

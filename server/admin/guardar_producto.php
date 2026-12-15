@@ -1,7 +1,7 @@
 <?php
 require "../conexion/conexion.php";
 require "funciones_imagen.php";
-require "validar_producto.php";
+require_once "validar_producto.php";
 
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
     header("Location: nuevo_producto.php");
@@ -21,9 +21,8 @@ if (empty($_POST) && (int) ($_SERVER["CONTENT_LENGTH"] ?? 0) > 0) {
 // --- Validar imagenes ---
 $subidas = normalizar_subidas($_FILES["imagenes"] ?? []);
 $extensiones = [];
-if (count($subidas) === 0) {
-    $errores["imagenes"] = "Debes subir al menos una imagen del producto.";
-} elseif (count($subidas) > IMG_MAX_COUNT) {
+// Si no se sube ninguna imagen no es un error: se le pone la imagen por defecto
+if (count($subidas) > IMG_MAX_COUNT) {
     $errores["imagenes"] = "Puedes subir como máximo " . IMG_MAX_COUNT . " imágenes.";
 } else {
     try {
@@ -66,6 +65,12 @@ try {
         R::exec(
             "insert into imagenes (producto_id, archivo, orden) values (?, ?, ?)",
             [$id, $archivo, $i]
+        );
+    }
+    if (count($subidas) === 0) {
+        R::exec(
+            "insert into imagenes (producto_id, archivo, orden) values (?, ?, 0)",
+            [$id, IMG_POR_DEFECTO]
         );
     }
     R::commit();

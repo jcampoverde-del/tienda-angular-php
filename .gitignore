@@ -50,3 +50,4 @@ Thumbs.db
 # Imagenes subidas desde el panel de administracion (datos, no codigo)
 /server/imagenes/*
 !/server/imagenes/.gitkeep
+!/server/imagenes/por-defecto.jpg

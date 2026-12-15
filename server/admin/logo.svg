@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Jota Train">
+  <!-- Logo Jota Train: monograma JT dentro de un hexagono (como un disco de pesas) -->
+  <polygon points="50,5 89,27.5 89,72.5 50,95 11,72.5 11,27.5"
+           fill="#16161b" stroke="#e3170a" stroke-width="6" stroke-linejoin="round"/>
+  <!-- J en blanco (letras dibujadas a bloques, no dependen de ninguna fuente) -->
+  <path d="M26 32 H44 V68 H22 V54 H29 V61 H36 V39 H26 Z" fill="#ffffff"/>
+  <!-- T en rojo -->
+  <path d="M50 32 H78 V39 H68 V68 H60 V39 H50 Z" fill="#e3170a"/>
+</svg>

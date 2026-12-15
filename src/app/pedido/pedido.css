@@ -1,0 +1,81 @@
+/* Formulario de pedido como una tarjeta centrada */
+:host {
+  display: block;
+  max-width: 620px;
+  margin: 0 auto;
+  padding: 2rem 2.2rem;
+  border: 1px solid var(--borde);
+  background: rgba(19, 19, 24, 0.7);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 0 60px rgba(227, 23, 10, 0.12);
+  line-height: 2.1;
+  text-transform: capitalize;
+}
+p {
+  margin: 1.4rem 0 0.4rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 2px solid var(--rojo);
+  font-family: var(--titulos);
+  font-size: 1.4rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+}
+p:first-child {
+  margin-top: 0;
+}
+input,
+select {
+  width: 100%;
+  margin: 0 0 0.5rem;
+  padding: 0.6rem 0.75rem;
+  border: 2px solid var(--borde);
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: inherit;
+  font-size: 0.95rem;
+  text-transform: none;
+  line-height: normal;
+}
+input:focus,
+select:focus {
+  outline: none;
+  border-color: var(--rojo);
+}
+small {
+  display: block;
+  color: var(--gris);
+  line-height: 1.5;
+  margin: 0.2rem 0 0.6rem;
+  text-transform: none;
+}
+.error {
+  margin-top: 1rem;
+  padding: 0.7rem 0.9rem;
+  border: none;
+  border-left: 4px solid var(--rojo);
+  background: rgba(227, 23, 10, 0.12);
+  color: #ff8a80;
+  font-family: inherit;
+  font-size: 0.95rem;
+  text-transform: none;
+  letter-spacing: 0;
+}
+button {
+  width: 100%;
+  margin-top: 1.2rem;
+  padding: 0.9rem;
+  border: none;
+  background: var(--rojo);
+  color: #fff;
+  font-family: var(--titulos);
+  font-size: 1.1rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+button:hover {
+  background: #ff2a1a;
+  box-shadow: 0 0 22px var(--brillo-rojo);
+}

@@ -1,1 +1,53 @@
-<p>pedido works!</p>
+<p>Introduce los datos de envio </p>
+nombre completo: <input type="text" [(ngModel)]="pedidoUsuario.nombre_completo" maxlength="150"><br>
+direccion: <input type="text" [(ngModel)]="pedidoUsuario.direccion" maxlength="255"><br>
+codigo postal: <input type="text" [(ngModel)]="pedidoUsuario.codigo_postal" maxlength="15"><br>
+pais: <input type="text" [(ngModel)]="pedidoUsuario.pais" maxlength="100"><br>
+
+<p>Forma de pago</p>
+tipo de pago:
+<select [(ngModel)]="pedidoUsuario.tipo_pago">
+  <option value="tarjeta">Tarjeta</option>
+  <option value="paypal">PayPal</option>
+  <option value="transferencia">Transferencia</option>
+  <option value="contrareembolso">Contrareembolso</option>
+</select><br>
+
+@if (pedidoUsuario.tipo_pago === "tarjeta") {
+  tipo de tarjeta:
+  <select [(ngModel)]="pedidoUsuario.tipo_tarjeta">
+    <option value="visa">Visa</option>
+    <option value="mastercard">Mastercard</option>
+    <option value="american express">American Express</option>
+  </select><br>
+  titular de la tarjeta: <input type="text" [(ngModel)]="datosPago.titular" autocomplete="off"><br>
+  numero de tarjeta: <input type="text" [(ngModel)]="datosPago.numero_tarjeta" inputmode="numeric"
+                            maxlength="23" placeholder="1234 5678 9012 3456" autocomplete="off"><br>
+  fecha de caducidad: <input type="month" [(ngModel)]="datosPago.caducidad"><br>
+  cvv: <input type="password" [(ngModel)]="datosPago.cvv" inputmode="numeric" maxlength="4"
+              placeholder="123" autocomplete="off"><br>
+}
+
+@if (pedidoUsuario.tipo_pago === "paypal") {
+  email de paypal: <input type="email" [(ngModel)]="datosPago.email_paypal" placeholder="tu@correo.com"><br>
+  <small>Al confirmar te pediremos que inicies sesion en PayPal para autorizar el pago.</small><br>
+}
+
+@if (pedidoUsuario.tipo_pago === "transferencia") {
+  titular de la cuenta: <input type="text" [(ngModel)]="datosPago.titular"><br>
+  <small>
+    Haz la transferencia a la cuenta <b>{{ ibanTienda }}</b> indicando tu nombre como concepto.
+    El pedido se enviara cuando recibamos el pago.
+  </small><br>
+}
+
+@if (pedidoUsuario.tipo_pago === "contrareembolso") {
+  telefono de contacto: <input type="tel" [(ngModel)]="datosPago.telefono" placeholder="600123456"><br>
+  <small>Pagaras en efectivo al repartidor cuando recibas el pedido.</small><br>
+}
+
+@if (error) {
+  <p class="error">{{ error }}</p>
+}
+
+<button (click)="registrarPedido()">Realizar pedido</button>

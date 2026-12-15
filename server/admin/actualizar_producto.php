@@ -2,7 +2,7 @@
 // Recibe el formulario de edicion y actualiza el producto y sus imagenes.
 require "../conexion/conexion.php";
 require_once "funciones_imagen.php";
-require "validar_producto.php";
+require_once "validar_producto.php";
 
 // El id viene en la URL (action="actualizar_producto.php?idProducto=X") para no
 // perderlo si el envio es tan grande que PHP vacia $_POST.
@@ -44,11 +44,21 @@ foreach ($actuales as $img) {
 }
 
 $subidas = normalizar_subidas($_FILES["imagenes"] ?? []);
+
+// Si se suben fotos de verdad, la imagen por defecto sobra y se quita sola
+if (count($subidas) > 0) {
+    foreach ($quedan as $i => $img) {
+        if ($img["archivo"] === IMG_POR_DEFECTO) {
+            $aBorrar[] = $img;
+            unset($quedan[$i]);
+        }
+    }
+    $quedan = array_values($quedan);
+}
+
 $extensiones = [];
 $total = count($quedan) + count($subidas);
-if ($total === 0) {
-    $errores["imagenes"] = "El producto debe tener al menos una imagen.";
-} elseif ($total > IMG_MAX_COUNT) {
+if ($total > IMG_MAX_COUNT) {
     $errores["imagenes"] = "Puede haber como máximo " . IMG_MAX_COUNT . " imágenes en total (serían $total).";
 } else {
     try {
@@ -100,6 +110,13 @@ try {
             [$idProducto, $archivo, $orden++]
         );
     }
+    // Si se han quitado todas las imagenes, vuelve a tener la imagen por defecto
+    if ($total === 0) {
+        R::exec(
+            "insert into imagenes (producto_id, archivo, orden) values (?, ?, 0)",
+            [$idProducto, IMG_POR_DEFECTO]
+        );
+    }
     R::commit();
 } catch (Exception $e) {
     R::rollback();
@@ -112,8 +129,7 @@ try {
 
 // Los archivos se borran solo cuando la base de datos ya esta actualizada
 foreach ($aBorrar as $img) {
-    $ruta = IMG_DIR . basename($img["archivo"]);
-    if (is_file($ruta)) unlink($ruta);
+    borrar_archivo_imagen($img["archivo"]);
 }
 
 header("Location: gestionar_productos.php?editado=$idProducto");

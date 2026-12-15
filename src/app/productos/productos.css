@@ -1,134 +1,268 @@
-.cabecera-listado {
-  margin-bottom: 1rem;
+/* ---------- Portada ---------- */
+.portada {
+  position: relative;
+  isolation: isolate;        /* para que el GIF (z-index -1) quede dentro de la portada */
+  overflow: hidden;
+  margin: -2rem -2rem 2.5rem;
+  padding: 4.5rem 2rem;
+  color: #fff;
+  text-align: center;
+  /* Fondo: negro con rayas diagonales y un brillo rojo */
+  background:
+    radial-gradient(circle at 75% 30%, rgba(227, 23, 10, 0.45), transparent 55%),
+    repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.035) 0 2px, transparent 2px 22px),
+    transparent;
+  border-bottom: 1px solid var(--borde);
 }
-.cabecera-listado h2 {
-  margin: 0 0 0.75rem;
-  font-size: 1.4rem;
+/* GIF ocupando toda la portada, oscurecido para que se lea bien el texto */
+.portada-gif {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+  opacity: 0.55;
+  filter: grayscale(0.3) contrast(1.1);
+  /* se difumina hacia los bordes para fundirse con el fondo */
+  -webkit-mask-image: radial-gradient(ellipse 70% 90% at 50% 45%, #000 40%, transparent 100%);
+  mask-image: radial-gradient(ellipse 70% 90% at 50% 45%, #000 40%, transparent 100%);
 }
 
+.antetitulo {
+  margin: 0 0 0.6rem;
+  font-family: var(--titulos);
+  font-size: 0.9rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--rojo);
+  text-shadow: 0 0 12px var(--brillo-rojo);
+}
+.portada h1 {
+  margin: 0;
+  font-size: clamp(3rem, 9vw, 6.5rem);
+  font-weight: 700;
+  line-height: 1.08;         /* deja sitio a la tilde de LÍMITES */
+  text-shadow: 0 0 40px rgba(255, 255, 255, 0.15);
+}
+.portada h1 span {
+  color: rgba(0, 0, 0, 0.45);   /* relleno oscuro para que se lea encima del GIF */
+  -webkit-text-stroke: 2px var(--rojo);
+  filter: drop-shadow(0 0 14px var(--brillo-rojo));
+}
+.subtitulo {
+  max-width: 520px;
+  margin: 1.2rem auto 0;
+  color: #d6d6dc;
+  text-shadow: 0 2px 10px #000;
+  font-size: 1rem;
+}
+
+/* ---------- Titulo, buscador y secciones ---------- */
+.cabecera-listado {
+  margin-bottom: 1.5rem;
+}
+.fila-titulo {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+.fila-titulo h2 {
+  margin: 0;
+  font-size: 2rem;
+}
 .buscador {
   display: flex;
   gap: 0.5rem;
-  max-width: 560px;
+  flex: 0 1 420px;
 }
 .buscador input {
   flex: 1;
-  padding: 0.6rem 0.8rem;
-  border: 1px solid #cbd5e1;
-  border-radius: 8px;
+  padding: 0.7rem 0.9rem;
+  border: 2px solid var(--borde);
+  background: var(--superficie);
+  color: var(--texto);
   font-size: 0.95rem;
   font-family: inherit;
 }
 .buscador input:focus {
   outline: none;
-  border-color: #2563eb;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+  border-color: var(--rojo);
 }
 .limpiar {
-  padding: 0 0.9rem;
-  border: 1px solid #cbd5e1;
-  border-radius: 8px;
-  background: #fff;
+  padding: 0 1rem;
+  border: 2px solid var(--texto);
+  background: transparent;
+  color: var(--texto);
+  font-family: var(--titulos);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
   cursor: pointer;
-  font-family: inherit;
+}
+
+.secciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.2rem;
+}
+.secciones button {
+  padding: 0.55rem 1.1rem;
+  border: 2px solid var(--borde);
+  background: rgba(19, 19, 24, 0.6);
+  color: var(--texto);
+  font-family: var(--titulos);
+  font-size: 0.9rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, box-shadow 0.2s;
+}
+.secciones button:hover {
+  border-color: var(--rojo);
+}
+.secciones button span {
+  margin-left: 0.3rem;
+  font-size: 0.75rem;
+  color: var(--gris);
+}
+.secciones button.activa {
+  background: var(--rojo);
+  border-color: var(--rojo);
+  color: #fff;
+  box-shadow: 0 0 18px var(--brillo-rojo);
+}
+.secciones button.activa span {
+  color: #ffd0cc;
 }
 .resultado {
   font-size: 0.85rem;
-  color: #64748b;
-  margin: 0.5rem 0 0;
+  color: var(--gris);
+  margin: 0.8rem 0 0;
 }
 
+/* ---------- Tarjetas de producto ---------- */
 .listado {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 28px 20px;
   padding-bottom: 20px;
 }
 .tarjeta {
-  border: 1px solid #e2e8f0;
-  border-radius: 10px;
-  padding: 10px;
-  background: #fff;
   display: flex;
   flex-direction: column;
-  transition: box-shadow 0.15s, transform 0.15s;
+  padding: 10px;
+  background: rgba(19, 19, 24, 0.55);
+  border: 1px solid var(--borde);
+  transition: border-color 0.2s, box-shadow 0.2s;
 }
 .tarjeta:hover {
-  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
-  transform: translateY(-2px);
+  border-color: rgba(227, 23, 10, 0.6);
+  box-shadow: 0 0 28px rgba(227, 23, 10, 0.18);
+}
+.foto {
+  position: relative;
+  background: var(--foco);
+  cursor: pointer;
+  overflow: hidden;
+}
+.foto app-carrusel {
+  display: block;
+  transition: transform 0.3s;
+}
+.tarjeta:hover .foto app-carrusel {
+  transform: scale(1.04);
+}
+.etiqueta {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  padding: 0.25rem 0.55rem;
+  background: rgba(0, 0, 0, 0.85);
+  color: #fff;
+  font-family: var(--titulos);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.etiqueta.agotado {
+  top: 10px;
+  bottom: auto;
+  background: var(--rojo);
 }
 .cuerpo {
   display: flex;
   flex-direction: column;
   flex: 1;
-  gap: 2px;
+  gap: 3px;
+  padding-top: 0.8rem;
 }
-.categoria {
-  margin-top: 8px;
-  font-size: 0.72em;
+.marca {
+  font-size: 0.75rem;
+  color: var(--gris);
   text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: #2563eb;
-  font-weight: 600;
+  letter-spacing: 0.08em;
 }
 .tarjeta h3 {
-  font-size: 1em;
-  margin: 2px 0;
-}
-.dato {
-  font-size: 0.85em;
-  color: #475569;
-}
-.agotado {
-  color: #dc2626;
+  margin: 0;
+  font-size: 1.1rem;
   font-weight: 600;
+  cursor: pointer;
+}
+.tarjeta h3:hover {
+  color: var(--rojo);
 }
 .precio {
   font-weight: 700;
-  font-size: 1.15em;
-  margin: 4px 0;
+  font-size: 1.15rem;
+  color: var(--rojo);
+}
+.dato {
+  font-size: 0.8rem;
+  color: var(--gris);
 }
 .comprar {
   display: flex;
   gap: 6px;
   margin-top: auto;
-  padding-top: 8px;
+  padding-top: 10px;
 }
 .comprar input {
-  width: 56px;
+  width: 58px;
   padding: 0.4rem;
-  border: 1px solid #cbd5e1;
-  border-radius: 6px;
-}
-.boton {
-  flex: 1;
-  padding: 0.45rem 0.6rem;
-  border: none;
-  border-radius: 6px;
-  background: #2563eb;
-  color: #fff;
-  font-weight: 600;
-  cursor: pointer;
+  border: 2px solid var(--borde);
+  background: var(--superficie);
+  color: var(--texto);
   font-family: inherit;
+  text-align: center;
 }
-.boton:hover {
-  background: #1d4ed8;
-}
-.boton:disabled {
-  background: #94a3b8;
-  cursor: not-allowed;
+.comprar .boton-gym {
+  flex: 1;
+  padding: 0.55rem 0.6rem;
 }
 .detalles {
-  font-size: 0.85em;
-  margin-top: 6px;
-  color: #2563eb;
+  margin-top: 8px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--texto);
+  cursor: pointer;
+}
+.detalles:hover {
+  color: var(--rojo);
 }
 .vacio {
   grid-column: 1 / -1;
   text-align: center;
-  color: #64748b;
-  padding: 2rem;
-  background: #fff;
-  border: 1px dashed #cbd5e1;
-  border-radius: 10px;
+  color: var(--gris);
+  padding: 3rem;
+  border: 2px dashed var(--borde);
+}
+
+@media (max-width: 640px) {
+  .portada { margin: -1.2rem -1.2rem 2rem; padding: 3rem 1.2rem; }
 }

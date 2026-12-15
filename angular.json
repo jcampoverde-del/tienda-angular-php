@@ -30,6 +30,7 @@
           },
           "configurations": {
             "production": {
+              "baseHref": "/tienda-angular-php/",
               "budgets": [
                 {
                   "type": "initial",

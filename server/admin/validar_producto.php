@@ -2,6 +2,9 @@
 // Validacion en servidor de los campos del producto.
 // Devuelve [datosLimpios, errores] donde errores es campo => mensaje.
 
+// Categorias (secciones de la tienda) que se pueden elegir en el desplegable
+const CATEGORIAS = ["Accesorios", "Alimentacion", "Calzado", "Equipamiento", "Ropa", "Suplementos"];
+
 function validar_producto(array $in): array
 {
     $errores = [];
@@ -19,6 +22,9 @@ function validar_producto(array $in): array
     $texto("nombre", "El nombre", 100, true);
     $texto("descripcion", "La descripción", 2000, false);
     $texto("categoria", "La categoría", 50, true);
+    if (!isset($errores["categoria"]) && !in_array($d["categoria"], CATEGORIAS, true)) {
+        $errores["categoria"] = "Elige una categoría de la lista.";
+    }
     $texto("marca", "La marca", 50, true);
 
     if (!isset($errores["nombre"]) && $d["nombre"] !== "" && mb_strlen($d["nombre"]) < 3) {

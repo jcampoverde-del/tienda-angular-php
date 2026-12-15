@@ -5,6 +5,21 @@ const IMG_DIR       = __DIR__ . "/../imagenes/";
 const IMG_MAX_BYTES = 5 * 1024 * 1024;   // 5 MB por imagen
 const IMG_MAX_COUNT = 10;                // maximo de imagenes por producto
 
+// Imagen que se pone a un producto que no tiene ninguna.
+// La comparten todos esos productos, asi que NUNCA se borra el archivo.
+const IMG_POR_DEFECTO = "por-defecto.jpg";
+
+/**
+ * Borra del disco el archivo de una imagen (menos la imagen por defecto).
+ */
+function borrar_archivo_imagen(string $archivo): void
+{
+    $archivo = basename($archivo);
+    if ($archivo === IMG_POR_DEFECTO) return;
+    $ruta = IMG_DIR . $archivo;
+    if (is_file($ruta)) unlink($ruta);
+}
+
 // Formatos aceptados: tipo MIME real => extension con la que se guarda
 const IMG_FORMATOS = [
     "image/jpeg" => "jpg",

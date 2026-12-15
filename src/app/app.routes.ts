@@ -6,8 +6,8 @@ import { Pedido } from './pedido/pedido';
 
 export const routes: Routes = [
     {path : "productos", component: Productos},
-    {path : "productos-detalles", component: ProductoDetalles},
+    {path : "productos-detalles/:id", component: ProductoDetalles},
     {path : "carrito", component: Carrito},
-    {path : "pedidios", component: Pedido}
+    {path : "pedido", component: Pedido}
 
 ];

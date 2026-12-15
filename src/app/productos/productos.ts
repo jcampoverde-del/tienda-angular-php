@@ -3,6 +3,7 @@ import { ServicioTienda } from '../servicio-tienda';
 import { Producto } from '../model/producto';
 import { Carrusel } from '../carrusel/carrusel';
 import { RespuestaCarrito } from '../model/carrito';
+import { Router } from '@angular/router';
 
 @Component({
   imports: [Carrusel],
@@ -16,15 +17,29 @@ export class Productos {
 
   // Texto del buscador y lista filtrada (se recalcula sola al cambiar cualquiera de los dos)
   busqueda = signal('');
+
+  // Seccion elegida: "" es "Todos los productos"
+  seccion = signal('');
+
+  // Secciones: las categorias que hay en los productos, sin repetir y en orden alfabetico
+  secciones = computed(() =>
+    [...new Set(this.Producto().map(p => p.categoria ?? '').filter(c => c !== ''))].sort()
+  );
+
   productosFiltrados = computed(() => {
     const texto = this.normalizar(this.busqueda());
-    if (texto === '') return this.Producto();
     return this.Producto().filter(p =>
+      (this.seccion() === '' || p.categoria === this.seccion()) &&
       this.normalizar([p.nombre, p.descripcion, p.marca, p.categoria].join(' ')).includes(texto)
     );
   });
 
-  constructor(private servicioTienda: ServicioTienda) { }
+  // Cuantos productos hay en una seccion (para el numero de cada boton)
+  cuantos(categoria: string): number {
+    return this.Producto().filter(p => p.categoria === categoria).length
+  }
+
+  constructor(private servicioTienda: ServicioTienda, private router:Router) { }
 
   ngOnInit() {
     this.servicioTienda.obtenerProducto().subscribe(res => this.listarProducto(res))
@@ -70,5 +85,10 @@ export class Productos {
   // Rutas de las imagenes del producto para el carrusel
   rutasImagenes(p: Producto): string[] {
     return (p.imagenes ?? []).map(img => this.servicioTienda.rutaImagen(img))
+  }
+  verDetalles(id:number | undefined){
+    if (id === undefined) return
+    // el id va en la ruta: /productos-detalles/5 (se lee con paramMap.get("id"))
+    this.router.navigate(["productos-detalles", id])
   }
 }

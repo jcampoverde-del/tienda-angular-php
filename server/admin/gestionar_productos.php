@@ -22,10 +22,7 @@ if (isset($_GET["idBorrar"])) {
         R::exec("delete from productos where id = ?", [$idBorrar]);
 
         foreach ($archivos as $archivo) {
-            $ruta = IMG_DIR . basename($archivo);
-            if (is_file($ruta)) {
-                unlink($ruta);
-            }
+            borrar_archivo_imagen($archivo);
         }
         $mensaje = "Producto eliminado.";
     }

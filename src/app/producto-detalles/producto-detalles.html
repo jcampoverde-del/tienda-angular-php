@@ -1,1 +1,17 @@
-<p>producto-detalles works!</p>
+@if (producto(); as p) {
+  <a class="volver" routerLink="/productos">← Volver a los productos</a>
+  <div class="detalle">
+    <div class="foto"><app-carrusel [imagenes]="rutasImagenes()" [alt]="p.nombre ?? ''" /></div>
+    <div class="info">
+      <small>{{ p.categoria }} · {{ p.marca }}</small>
+      <h2>{{ p.nombre }}</h2>
+      <p class="precio">{{ p.precio }} €</p>
+      <p class="descripcion">{{ p.descripcion }}</p>
+      <ul class="datos">
+        <li><span>Peso</span> {{ p.peso }} kg</li>
+        <li><span>Stock</span> {{ p.stock }} unidades</li>
+      </ul>
+      <a class="boton-gym" routerLink="/productos">Seguir comprando</a>
+    </div>
+  </div>
+}

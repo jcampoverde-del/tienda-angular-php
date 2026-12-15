@@ -1,11 +1,103 @@
-/* Estilos globales de la tienda */
+/* Estilos globales de la tienda: estilo gimnasio oscuro y "mistico" */
+:root {
+  --fondo: #07070a;          /* fondo de la pagina, casi negro */
+  --superficie: #131318;     /* cajas, campos de texto... */
+  --texto: #ececf0;          /* texto principal (claro) */
+  --gris: #8e8e99;           /* texto secundario */
+  --borde: #2b2b33;          /* lineas y bordes */
+  --negro: #000;
+  --rojo: #e3170a;
+  --rojo-oscuro: #b81207;
+  --brillo-rojo: rgba(227, 23, 10, 0.55);
+  /* recuadro de las fotos: un "foco" de luz para que se vean los productos */
+  --foco: radial-gradient(circle at 50% 42%, #ffffff 0%, #d6d6dc 55%, #8f8f9c 100%);
+  --titulos: "Oswald", "Arial Narrow", Impact, sans-serif;
+  color-scheme: dark;        /* calendarios, desplegables y scroll tambien oscuros */
+}
+
 * {
   box-sizing: border-box;
 }
 
 body {
   margin: 0;
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  background: #f1f5f9;
-  color: #1e293b;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--texto);
+  /* Fondo: brillos rojo y violeta muy apagados sobre negro, fijo al hacer scroll */
+  background:
+    radial-gradient(ellipse 60% 50% at 85% 10%, rgba(140, 10, 20, 0.35), transparent 70%),
+    radial-gradient(ellipse 50% 45% at 10% 85%, rgba(70, 20, 110, 0.30), transparent 70%),
+    radial-gradient(ellipse 90% 70% at 50% 50%, #101016, var(--fondo));
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+/* Niebla: dos manchas difuminadas que se mueven muy despacio detras de todo */
+body::before {
+  content: "";
+  position: fixed;
+  inset: -20%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 30% 30%, rgba(227, 23, 10, 0.10), transparent 35%),
+    radial-gradient(circle at 70% 70%, rgba(110, 40, 160, 0.10), transparent 35%);
+  filter: blur(40px);
+  animation: niebla 25s ease-in-out infinite alternate;
+}
+@keyframes niebla {
+  from { transform: translate(0, 0) rotate(0deg); }
+  to   { transform: translate(-6%, 4%) rotate(12deg); }
+}
+
+h1, h2, h3 {
+  font-family: var(--titulos);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  line-height: 1.1;
+}
+
+/* Opciones de los desplegables */
+option {
+  background: var(--superficie);
+  color: var(--texto);
+}
+
+/* Boton principal: rojo con brillo al pasar el raton */
+.boton-gym {
+  display: inline-block;
+  padding: 0.75rem 1.4rem;
+  border: 2px solid var(--rojo);
+  background: var(--rojo);
+  color: #fff;
+  font-family: var(--titulos);
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, box-shadow 0.2s;
+}
+.boton-gym:hover {
+  background: #ff2a1a;
+  border-color: #ff2a1a;
+  box-shadow: 0 0 22px var(--brillo-rojo);
+}
+.boton-gym:disabled {
+  background: #3a3a42;
+  border-color: #3a3a42;
+  color: #8e8e99;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+/* Variante con borde (transparente) */
+.boton-gym.borde {
+  background: transparent;
+  border-color: var(--texto);
+  color: var(--texto);
+}
+.boton-gym.borde:hover {
+  background: var(--texto);
+  color: var(--fondo);
+  box-shadow: 0 0 22px rgba(255, 255, 255, 0.15);
 }

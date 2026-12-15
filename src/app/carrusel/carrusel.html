@@ -3,11 +3,11 @@
     <img [src]="actual()" [alt]="alt()" loading="lazy" />
 
     @if (imagenes().length > 1) {
-      <button type="button" class="nav prev" (click)="anterior()" aria-label="Imagen anterior">&#8249;</button>
-      <button type="button" class="nav next" (click)="siguiente()" aria-label="Imagen siguiente">&#8250;</button>
+      <button type="button" class="nav prev" (click)="anterior(); $event.stopPropagation()" aria-label="Imagen anterior">&#8249;</button>
+      <button type="button" class="nav next" (click)="siguiente(); $event.stopPropagation()" aria-label="Imagen siguiente">&#8250;</button>
       <div class="puntos">
         @for (img of imagenes(); track $index) {
-          <button type="button" [class.activo]="$index === indice()" (click)="indice.set($index)"
+          <button type="button" [class.activo]="$index === indice()" (click)="indice.set($index); $event.stopPropagation()"
                   [attr.aria-label]="'Ver imagen ' + ($index + 1)"></button>
         }
       </div>

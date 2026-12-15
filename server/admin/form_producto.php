@@ -8,6 +8,7 @@
 //   $old              valores de los campos
 //   $imagenesActuales (solo editar) lista de ["id", "archivo"]
 //   $marcadasBorrar   (solo editar) ids de imagenes marcadas para borrar
+require_once "validar_producto.php";   // lista CATEGORIAS
 $modo = $modo ?? "nuevo";
 $errores = $errores ?? [];
 $old = $old ?? [];
@@ -28,7 +29,8 @@ function cls($campo) { global $errores; return isset($errores[$campo]) ? ' inval
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title><?= htmlspecialchars($titulo) ?></title>
-  <link rel="stylesheet" href="admin.css">
+  <link rel="icon" type="image/svg+xml" href="logo.svg">
+  <link rel="stylesheet" href="admin.css?v=<?= filemtime(__DIR__ . "/admin.css") ?>">
 </head>
 <body>
 
@@ -70,11 +72,12 @@ function cls($campo) { global $errores; return isset($errores[$campo]) ? ' inval
 
     <div class="campo<?= cls("imagenes") ?>">
       <label for="imagenes"><?= $esEditar ? "Añadir imágenes" : "Imágenes del producto" ?></label>
-      <input type="file" id="imagenes" name="imagenes[]" multiple <?= $esEditar ? "" : "required" ?>
+      <input type="file" id="imagenes" name="imagenes[]" multiple
              accept="image/jpeg,image/png,image/gif,image/webp,image/bmp,image/avif">
       <div class="ayuda">
         Hasta <?= IMG_MAX_COUNT ?> imágenes en total (JPG, PNG, GIF, WEBP, BMP o AVIF), máx. 5 MB cada una.
         <?= $esEditar ? "Las nuevas se añaden detrás de las actuales." : "La primera será la portada. Si subes varias se mostrarán en carrusel." ?>
+        Si no hay ninguna imagen se pondrá una imagen por defecto.
         <?php if ($errores): ?><br><strong>Por seguridad vuelve a seleccionar las imágenes nuevas.</strong><?php endif; ?>
       </div>
       <div class="previas" id="previas"></div>
@@ -97,8 +100,12 @@ function cls($campo) { global $errores; return isset($errores[$campo]) ? ' inval
 
     <div class="campo<?= cls("categoria") ?>">
       <label for="categoria">Categoría</label>
-      <input type="text" id="categoria" name="categoria" maxlength="50" required
-             value="<?= v("categoria") ?>" placeholder="Ej. Suplementos">
+      <select id="categoria" name="categoria" required>
+        <option value="">-- Elige una categoría --</option>
+        <?php foreach (CATEGORIAS as $cat): ?>
+          <option value="<?= $cat ?>" <?= ($old["categoria"] ?? "") === $cat ? "selected" : "" ?>><?= $cat ?></option>
+        <?php endforeach; ?>
+      </select>
       <?= err("categoria") ?>
     </div>
 
@@ -179,7 +186,6 @@ function cls($campo) { global $errores; return isset($errores[$campo]) ? ' inval
       const nuevas = [...inputImg.files];
       const quedan = checksBorrar.filter(c => !c.checked).length;
       const total = quedan + nuevas.length;
-      if (total === 0) return "El producto debe tener al menos una imagen.";
       if (total > MAX_IMG) return "Puede haber como máximo " + MAX_IMG + " imágenes en total (ahora serían " + total + ").";
       for (const f of nuevas) {
         if (!TIPOS.includes(f.type)) return "\"" + f.name + "\" no es un formato de imagen válido.";
@@ -224,13 +230,13 @@ function cls($campo) { global $errores; return isset($errores[$campo]) ? ' inval
       mostrarError(inputImg, validarImagenes());
     }));
 
-    form.querySelectorAll("input:not([type=file]):not([type=checkbox]), textarea").forEach(input => {
+    form.querySelectorAll("input:not([type=file]):not([type=checkbox]), textarea, select").forEach(input => {
       input.addEventListener("blur", () => mostrarError(input, validarCampo(input)));
     });
 
     form.addEventListener("submit", e => {
       let primero = null;
-      form.querySelectorAll("input:not([type=checkbox]), textarea").forEach(input => {
+      form.querySelectorAll("input:not([type=checkbox]), textarea, select").forEach(input => {
         const msg = validarCampo(input);
         mostrarError(input, msg);
         if (msg && !primero) primero = input;

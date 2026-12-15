@@ -3,12 +3,16 @@ import { inject, Injectable, isDevMode, signal } from '@angular/core';
 import { Observable, tap } from 'rxjs';
 import { Producto } from './model/producto';
 import { ElementoCarrito, RespuestaCarrito } from './model/carrito';
+import { pedidoUsuario } from './model/pedidoUsuario';
 
 @Injectable({ providedIn: 'root' })
 export class ServicioTienda {
+    
+    
 
     ruta_server_local = "/server/"
-    ruta_server_hosting = "tienda-angular-php/server/"
+    // Relativa al <base href="/tienda-angular-php/"> que pone "ng build" (ver angular.json)
+    ruta_server_hosting = "server/"
 
 
     // Con "ng serve" (desarrollo) se usa la ruta local que redirige el proxy;
@@ -72,5 +76,11 @@ export class ServicioTienda {
     rutaImagen(archivo: string): string {
         return this.ruta_server + "imagenes/" + archivo
     }
+    regitrarPedido(pedidoUsuario: pedidoUsuario):Observable<string> {
+      return this.http.post<string>(this.ruta_server + "rest/registrar-pedido.php", pedidoUsuario)
+    }
 
+    obtenerProductoPorId(id_producto: number):Observable<Producto> {
+      return this.http.get<Producto>(this.ruta_server + "rest/obtener-producto-por-id.php?id=" + id_producto)
+    }
 }

@@ -1,0 +1,7 @@
+# Al recargar una ruta de Angular (por ejemplo /productos) se sirve index.html.
+# Los archivos que existen y la carpeta server/ (PHP) no se tocan.
+RewriteEngine On
+RewriteBase /tienda-angular-php/
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule !^server/ index.html [L]

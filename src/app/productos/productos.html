@@ -1,13 +1,34 @@
-﻿<section class="cabecera-listado">
-  <h2>Listado de productos</h2>
+<section class="portada">
+  <!-- GIF de fondo (archivo en public/portada.gif). Va detras del texto -->
+  <img class="portada-gif" src="portada.gif" alt="" aria-hidden="true">
+  <p class="antetitulo">Nueva temporada</p>
+  <h1>Entrena<br><span>sin límites</span></h1>
+  <p class="subtitulo">Suplementos, equipamiento y ropa para llevar tus entrenos al siguiente nivel.</p>
+</section>
 
-  <div class="buscador">
-    <input type="search" placeholder="Buscar por nombre, marca, categoría..."
-           [value]="busqueda()" (input)="buscar($event)" aria-label="Buscar productos">
-    @if (busqueda()) {
-      <button type="button" class="limpiar" (click)="busqueda.set('')">Limpiar</button>
-    }
+<section class="cabecera-listado">
+  <div class="fila-titulo">
+    <h2>{{ seccion() || 'Todos los productos' }}</h2>
+
+    <div class="buscador">
+      <input type="search" placeholder="Buscar por nombre, marca, categoría..."
+             [value]="busqueda()" (input)="buscar($event)" aria-label="Buscar productos">
+      @if (busqueda()) {
+        <button type="button" class="limpiar" (click)="busqueda.set('')">Limpiar</button>
+      }
+    </div>
   </div>
+
+  <nav class="secciones">
+    <button type="button" [class.activa]="seccion() === ''" (click)="seccion.set('')">
+      Todos <span>{{ Producto().length }}</span>
+    </button>
+    @for (s of secciones(); track s) {
+      <button type="button" [class.activa]="seccion() === s" (click)="seccion.set(s)">
+        {{ s }} <span>{{ cuantos(s) }}</span>
+      </button>
+    }
+  </nav>
 
   @if (busqueda()) {
     <p class="resultado">
@@ -20,21 +41,22 @@
 <div class="listado">
   @for (p of productosFiltrados(); track p.id) {
     <article class="tarjeta">
-      <app-carrusel [imagenes]="rutasImagenes(p)" [alt]="p.nombre ?? ''" />
+      <div class="foto" (click)="verDetalles(p.id)">
+        <app-carrusel [imagenes]="rutasImagenes(p)" [alt]="p.nombre ?? ''" />
+        <span class="etiqueta">{{ p.categoria }}</span>
+        @if (!hayStock(p)) { <span class="etiqueta agotado">Agotado</span> }
+      </div>
       <div class="cuerpo">
-        <span class="categoria">{{ p.categoria }}</span>
-        <h3>{{ p.nombre }}</h3>
-        <div class="dato">{{ p.marca }}</div>
+        <div class="marca">{{ p.marca }}</div>
+        <h3 (click)="verDetalles(p.id)">{{ p.nombre }}</h3>
         <div class="precio">{{ p.precio }} €</div>
-        <div class="dato" [class.agotado]="!hayStock(p)">
-          {{ hayStock(p) ? 'Stock: ' + p.stock : 'Agotado' }}
-        </div>
+        <div class="dato">{{ hayStock(p) ? p.stock + ' en stock' : 'Sin stock' }}</div>
         <div class="comprar">
           <input #cantidad type="number" value="1" min="1" [max]="p.stock" aria-label="Cantidad"
                  [disabled]="!hayStock(p)">
-          <button class="boton" (click)="agregarAlCarrito(p.id, cantidad)" [disabled]="!hayStock(p)">Añadir a la cesta</button>
+          <button class="boton-gym" (click)="agregarAlCarrito(p.id, cantidad)" [disabled]="!hayStock(p)">Añadir</button>
         </div>
-        <a class="detalles" href="#">Ver detalles</a>
+        <a class="detalles" (click)="verDetalles(p.id)">Ver detalles →</a>
       </div>
     </article>
   } @empty {
